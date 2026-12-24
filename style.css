@@ -1,0 +1,102 @@
+:root {
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+.topbar {
+  background: var(--primary); color: #fff; padding: 1.25rem 2rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.topbar h1 { font-size: 1.35rem; }
+.topbar p { font-size: 0.85rem; opacity: 0.9; }
+.badge-kota { background: rgba(255,255,255,0.2); padding: 0.35rem 0.85rem; border-radius: 99px; font-size: 0.85rem; font-weight: 600; }
+
+.container { max-width: 1200px; margin: 1.5rem auto; padding: 0 1rem; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.stat-card { background: var(--card); padding: 1.25rem; border-radius: 10px; border-left: 4px solid var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.stat-card.warn { border-left-color: #d97706; }
+.stat-card.info { border-left-color: #2563eb; }
+.stat-card.success { border-left-color: #16a34a; }
+.stat-card span { font-size: 0.85rem; color: var(--muted); }
+.stat-card h2 { font-size: 1.85rem; margin-top: 0.25rem; }
+
+.main-grid { display: grid; grid-template-columns: 360px 1fr; gap: 1.5rem; align-items: start; }
+.card { background: var(--card); padding: 1.5rem; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.card h3 { margin-bottom: 1rem; font-size: 1.1rem; }
+
+.form-group { margin-bottom: 0.9rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
+input, select { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; }
+input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+.form-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+button { cursor: pointer; border: none; padding: 0.6rem 1rem; border-radius: 6px; font-weight: 600; font-size: 0.85rem; }
+.btn-primary { background: var(--primary); color: #fff; flex: 1; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: #e2e8f0; color: var(--text); }
+
+.table-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+.filter-controls { display: flex; gap: 0.5rem; }
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+
+.badge { padding: 0.25rem 0.6rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
+.badge-Menunggu { background: #fef3c7; color: #b45309; }
+.badge-Diperiksa { background: #dbeafe; color: #1d4ed8; }
+.badge-Selesai { background: #dcfce7; color: #15803d; }
+
+.btn-aksi { padding: 0.35rem 0.6rem; font-size: 0.75rem; margin-right: 0.25rem; margin-bottom: 0.2rem; }
+.btn-print { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+.btn-next { background: #e0f2fe; color: #0369a1; }
+.btn-del { background: #fee2e2; color: #b91c1c; }
+
+/* Gaya Modal & Struk Cetak Antrean */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+  display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 1rem;
+}
+.modal-overlay.hidden { display: none; }
+
+.struk-box {
+  background: #fff; width: 100%; max-width: 340px; padding: 1.5rem;
+  border-radius: 10px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.struk-header h4 { font-size: 0.95rem; color: var(--primary); }
+.struk-header p { font-size: 0.75rem; color: var(--muted); }
+.struk-box hr { border: none; border-top: 1px dashed #cbd5e1; margin: 0.85rem 0; }
+
+.label-antrean { font-size: 0.75rem; font-weight: 700; color: var(--muted); letter-spacing: 0.05em; }
+.struk-body h1 { font-size: 2.75rem; color: var(--text); margin: 0.25rem 0; }
+.poli-tujuan { font-weight: 700; color: var(--primary); margin-bottom: 0.85rem; }
+
+.detail-pasien { text-align: left; font-size: 0.82rem; background: #f8fafc; padding: 0.75rem; border-radius: 6px; }
+.detail-pasien p { margin-bottom: 0.25rem; }
+.struk-footer { font-size: 0.72rem; color: var(--muted); margin-bottom: 1rem; }
+.struk-actions { display: flex; gap: 0.5rem; }
+
+@media (max-width: 900px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #areaCetak, #areaCetak * { visibility: visible; }
+  #areaCetak {
+    position: fixed; left: 0; top: 0; width: 100%; max-width: 300px;
+    box-shadow: none; border: 1px solid #000;
+  }
+  .no-print { display: none !important; }
+}

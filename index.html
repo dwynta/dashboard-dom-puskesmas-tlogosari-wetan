@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMPUS — Puskesmas Tlogosari Wetan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Puskesmas Tlogosari Wetan</h1>
+      <p>Sistem Informasi Manajemen Pelayanan & Antrean (SIMPUS)</p>
+    </div>
+    <div class="badge-kota">Kota Semarang</div>
+  </header>
+
+  <main class="container">
+    <!-- Kartu Statistik DOM -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Total Kunjungan</span>
+        <h2 id="statTotal">0</h2>
+      </div>
+      <div class="stat-card warn">
+        <span>Menunggu Antrean</span>
+        <h2 id="statMenunggu">0</h2>
+      </div>
+      <div class="stat-card info">
+        <span>Sedang Diperiksa</span>
+        <h2 id="statDiperiksa">0</h2>
+      </div>
+      <div class="stat-card success">
+        <span>Selesai Pelayanan</span>
+        <h2 id="statSelesai">0</h2>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- Formulir Input Pasien -->
+      <section class="card">
+        <h3>Pendaftaran Pasien Baru</h3>
+        <form id="formPasien">
+          <div class="form-group">
+            <label for="nama">Nama Lengkap Pasien *</label>
+            <input type="text" id="nama" required placeholder="Contoh: Budi Santoso">
+          </div>
+          <div class="form-group">
+            <label for="nik">NIK (16 Digit) *</label>
+            <input type="text" id="nik" maxlength="16" required placeholder="3374xxxxxxxxxxxx">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="jenisPasien">Jenis Kepesertaan *</label>
+              <select id="jenisPasien" required>
+                <option value="BPJS Kesehatan">BPJS Kesehatan</option>
+                <option value="Umum / Mandiri">Umum / Mandiri</option>
+                <option value="UHC Kota Semarang">UHC Kota Semarang</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="poli">Poli Tujuan *</label>
+              <select id="poli" required>
+                <option value="Poli Umum">Poli Umum</option>
+                <option value="Poli Gigi & Mulut">Poli Gigi & Mulut</option>
+                <option value="Poli KIA / KB">Poli KIA / KB</option>
+                <option value="Poli Lansia">Poli Lansia</option>
+                <option value="Poli MTBS / Anak">Poli MTBS / Anak</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="keluhan">Keluhan Utama</label>
+            <input type="text" id="keluhan" placeholder="Contoh: Demam dan batuk 2 hari">
+          </div>
+          <div class="form-actions">
+            <button type="reset" class="btn-secondary">Reset</button>
+            <button type="submit" class="btn-primary">+ Daftarkan Pasien</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Daftar Antrean & Manipulasi DOM -->
+      <section class="card">
+        <div class="table-header">
+          <h3>Daftar Antrean Hari Ini</h3>
+          <div class="filter-controls">
+            <input type="text" id="cariPasien" placeholder="Cari nama / No. RM / antrean...">
+            <select id="filterStatus">
+              <option value="Semua">Semua Status</option>
+              <option value="Menunggu">Menunggu</option>
+              <option value="Diperiksa">Diperiksa</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Antrean / RM</th>
+                <th>Nama & Kepesertaan</th>
+                <th>Poli Tujuan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelPasien"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Struk Cetak Antrean -->
+  <div id="modalAntrean" class="modal-overlay hidden">
+    <div class="struk-box" id="areaCetak">
+      <div class="struk-header">
+        <h4>PUSKESMAS TLOGOSARI WETAN</h4>
+        <p>Jl. Tlogosari Raya II, Kota Semarang</p>
+      </div>
+      <hr>
+      <div class="struk-body">
+        <p class="label-antrean">NOMOR ANTREAN POLI</p>
+        <h1 id="cetakNomor">U-001</h1>
+        <p class="poli-tujuan" id="cetakPoli">Poli Umum</p>
+        <div class="detail-pasien">
+          <p><strong>Nama:</strong> <span id="cetakNama">-</span></p>
+          <p><strong>No. RM:</strong> <span id="cetakRM">-</span></p>
+          <p><strong>Status:</strong> <span id="cetakJenis">-</span></p>
+          <p><strong>Waktu:</strong> <span id="cetakWaktu">-</span></p>
+        </div>
+      </div>
+      <hr>
+      <p class="struk-footer">Harap menunggu hingga nomor Anda dipanggil.<br>Terima kasih atas kunjungan Anda.</p>
+      <div class="struk-actions no-print">
+        <button type="button" class="btn-secondary" onclick="tutupModal()">Tutup</button>
+        <button type="button" class="btn-primary" onclick="window.print()">🖨️ Cetak Struk</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
